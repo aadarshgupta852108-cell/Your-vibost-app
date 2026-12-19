@@ -1,5 +1,122 @@
 <!DOCTYPE html>
-<html>
+<html><!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instagram</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff;padding-bottom:60px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;position:sticky;top:0;background:#fff;z-index:10}
+.top b{font-size:26px;font-family:cursive;font-weight:400}
+.top div{font-size:22px}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:10px}
+.s{text-align:center;flex-shrink:0;width:68px}
+.s img{width:62px;height:62px;border-radius:50%;border:3px solid #ff0069;padding:2px;object-fit:cover}
+.s p{font-size:11px;white-space:nowrap;overflow:hidden}
+.post{border-top:1px solid #eee;padding-bottom:10px}
+.ph{display:flex;align-items:center;gap:9px;padding:10px}
+.ph img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.ph small{color:#777;display:block;font-weight:400}
+.ph button{margin-left:auto;background:#0095f6;color:#fff;border:none;padding:7px 16px;border-radius:8px;font-weight:700}
+.post>img{width:100%;height:430px;object-fit:cover}
+.act{display:flex;gap:16px;padding:10px;font-size:24px}
+.likes{padding:0 10px;font-weight:700;font-size:13px}
+.cap{padding:4px 10px;font-size:13px;color:#222}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:11px 0;border-top:1px solid #ddd;font-size:25px;z-index:20}
+.bottom span{cursor:pointer}
+.screen{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px}
+.grid img{width:100%;height:130px;object-fit:cover}
+input{width:100%;padding:11px;border-radius:10px;border:1px solid #ddd;margin:10px 0;background:#f2f2f2;border:none}
+.btn{background:#0095f6;color:#fff;border:none;padding:10px;border-radius:8px;width:100%;font-weight:700}
+.prof-top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px}
+.prof{display:flex;gap:15px;align-items:center;padding:10px 14px}
+.prof img{width:85px;height:85px;border-radius:50%;object-fit:cover}
+.stat{display:flex;gap:18px;text-align:center;font-weight:700}
+.stat span{display:block;font-weight:400;color:#555;font-size:13px}
+.msg{display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid #eee}
+.msg img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.reel{height:68vh;background:#000;color:#fff;position:relative;margin-bottom:8px}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel div{position:absolute;bottom:12px;left:12px}
+</style></head>
+<body>
+
+<!-- HOME - 5:59 Jaisa -->
+<div id="homeScreen">
+<div class="top"><b>Instagram</b><div>❤️ 💬</div></div>
+<div class="stories">
+<div class="s"><img src="https://picsum.photos/100?1"><p>Your story</p></div>
+<div class="s"><img src="https://picsum.photos/100?2"><p>allrounder_sat...</p></div>
+<div class="s"><img src="https://picsum.photos/100?3"><p>gautam_nation3</p></div>
+<div class="s"><img src="https://picsum.photos/100?4"><p>gautam_tra...</p></div>
+<div class="s"><img src="https://picsum.photos/100?5"><p>xbhandesiri</p></div>
+</div>
+<div id="feed"></div>
+</div>
+
+<!-- REELS -->
+<div id="reelsScreen" class="screen"><div style="padding:12px;display:flex;justify-content:space-between"><b>Reels</b><span>Friends</span></div><div id="reelsBox"></div></div>
+
+<!-- SEARCH -->
+<div id="searchScreen" class="screen"><div style="padding:10px"><input placeholder="🔍 Search"><div class="grid" id="searchGrid"></div></div></div>
+
+<!-- NOTIFICATION -->
+<div id="notiScreen" class="screen"><div style="padding:12px"><b>Notifications</b></div><div class="msg"><img src="https://picsum.photos/100?2"><div><b>allrounder_satyam_32</b> started following you<br><small>2d ago</small></div></div><div class="msg"><img src="https://picsum.photos/100?4"><div><b>mahima71701</b> liked your comment<br><small>4d ago</small></div></div></div>
+
+<!-- POST -->
+<div id="postScreen" class="screen"><div style="padding:12px"><h3>New post</h3><input id="picLink" placeholder="Photo ka link dalo..."><button class="btn" onclick="addPost()">Post Karo</button></div></div>
+
+<!-- PROFILE - 5:59 WALA -->
+<div id="profileScreen" class="screen">
+<div class="prof-top"><b>aadar_sh379 ⌄</b><span>⊕ ☰</span></div>
+<div class="prof"><img src="https://picsum.photos/100?1"><div class="stat"><div>4<br><span>posts</span></div><div>1<br><span>follower</span></div><div>13<br><span>following</span></div></div></div>
+<div style="padding:0 14px"><b>adarsh gupta</b><br>attitude boy<br><button style="background:#efefef;border:none;padding:6px 12px;border-radius:8px;margin-top:6px">+ Add banners</button></div>
+<div style="display:flex;gap:8px;padding:10px 14px"><button class="btn" style="background:#efefef;color:#000">Edit profile</button><button class="btn" style="background:#efefef;color:#000">Share profile</button></div>
+<div style="padding:0 14px;display:flex;justify-content:space-between"><b>Discover people</b><span style="color:#0095f6">See All</span></div>
+<div style="display:flex;gap:10px;padding:10px;overflow-x:auto"><div style="border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;min-width:140px"><img src="https://picsum.photos/100?2" style="width:70px;height:70px;border-radius:50%"><br><b>MR ANK...</b><br><small>1 mutual</small><br><button class="btn" style="margin-top:6px">Follow</button></div><div style="border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;min-width:140px"><img src="https://picsum.photos/100?3" style="width:70px;height:70px;border-radius:50%"><br><b>free fire lover</b><br><small>Suggested for you</small><br><button class="btn" style="margin-top:6px">Follow</button></div></div>
+<div style="display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;font-size:20px"><span>⊞</span><span>🎬</span><span>↻</span><span>👤</span></div>
+<div class="grid" id="profileGrid"></div>
+</div>
+
+<div class="bottom">
+<span onclick="show('home')">🏠</span>
+<span onclick="show('reels')">🎬</span>
+<span onclick="show('post')">➕</span>
+<span onclick="show('search')">🔍</span>
+<span onclick="show('noti')">❤️</span>
+<span onclick="show('profile')">👤</span>
+</div>
+
+<script>
+let posts=[
+{user:'xbhandesiri',sub:'Suggested for you',img:'https://picsum.photos/600/600?11',likes:'639',cap:'AMMA EK TIME AISA THA ❤️'},
+{user:'xbhandesiri',sub:'Original audio',img:'https://picsum.photos/600/600?22',likes:'909K',cap:'Mammyyy 🥺🙏'},
+{user:'aadar_sh379',sub:'attitude boy',img:'https://picsum.photos/600/600?33',likes:'1,245',cap:'Mera pehla post! 🔥'}
+];
+function render(){
+let h='';
+posts.forEach((p,i)=>{
+h+=`<div class="post"><div class="ph"><img src="https://picsum.photos/100?${i+2}"><div><b>${p.user} ✓</b><small>${p.sub}</small></div><button>Follow</button></div><img src="${p.img}"><div class="act"><span onclick="this.innerHTML='❤️'">🤍</span><span>💬</span><span>↗️</span><span style="margin-left:auto">🔖</span></div><div class="likes">${p.likes} likes</div><div class="cap"><b>${p.user}</b> ${p.cap} ... <span style="color:#777">more</span></div></div>`;
+});
+document.getElementById('feed').innerHTML=h;
+let r=''; for(let i=1;i<=3;i++){r+=`<div class="reel"><img src="https://picsum.photos/600/800?${40+i}"><div><b>@user${i}</b><br>Mammyyy 🥺<br>❤️ 909K &nbsp; 💬 11K</div></div>`}
+document.getElementById('reelsBox').innerHTML=r;
+let g=''; for(let i=1;i<=9;i++){g+=`<img src="https://picsum.photos/300/300?${60+i}">`}
+document.getElementById('searchGrid').innerHTML=g; document.getElementById('profileGrid').innerHTML=g;
+}
+function show(n){
+['homeScreen','reelsScreen','searchScreen','notiScreen','profileScreen','postScreen'].forEach(id=>document.getElementById(id).style.display='none');
+if(n=='home') document.getElementById('homeScreen').style.display='block';
+if(n=='reels') document.getElementById('reelsScreen').style.display='block';
+if(n=='search') document.getElementById('searchScreen').style.display='block';
+if(n=='noti') document.getElementById('notiScreen').style.display='block';
+if(n=='profile') document.getElementById('profileScreen').style.display='block';
+if(n=='post') document.getElementById('postScreen').style.display='block';
+window.scrollTo(0,0);
+}
+function addPost(){let l=document.getElementById('picLink').value; if(!l){alert('Photo link dalo!');return;} posts.unshift({user:'aadar_sh379',sub:'Just now',img:l,likes:'0',cap:'Mera naya post!'}); render(); show('home'); alert('Post ho gaya! 🎉');}
+render();
+</script></body></html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vibost - Instagram Jaisa App</title>
