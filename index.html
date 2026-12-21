@@ -7,8 +7,7 @@
 body{background:#fff;padding-bottom:60px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;position:sticky;top:0;background:#fff;z-index:10}
 .top b{font-size:26px;font-family:cursive;font-weight:400}
-.top div{font-size:22px}
-.stories{display:flex;gap:12px;overflow-x:auto;padding:10px}
+.top div{font-s;overflow-x:auto;padding:10px}
 .s{text-align:center;flex-shrink:0;width:68px}
 .s img{width:62px;height:62px;border-radius:50%;border:3px solid #ff0069;padding:2px;object-fit:cover}
 .s p{font-size:11px;white-space:nowrap;overflow:hidden}
@@ -73,103 +72,211 @@ input{width:100%;padding:11px;border-radius:10px;border:1px solid #ddd;margin:10
 <div style="padding:0 14px"><b>adarsh gupta</b><br>attitude boy<br><button style="background:#efefef;border:none;padding:6px 12px;border-radius:8px;margin-top:6px">+ Add banners</button></div>
 <div style="display:flex;gap:8px;padding:10px 14px"><button class="btn" style="background:#efefef;color:#000">Edit profile</button><button class="btn" style="background:#efefef;color:#000">Share profile</button></div>
 <div style="padding:0 14px;display:flex;justify-content:space-between"><b>Discover people</b><span style="color:#0095f6">See All</span></div>
-<div style="display:flex;gap:10px;padding:10px;overflow-x:auto"><div style="border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;min-width:140px"><img src="https://picsum.photos/100?2" style="width:70px;height:70px;border-radius:50%"><br><b>MR ANK...</b><br><small>1 mutual</small><br><button class="btn" style="margin-top:6px">Follow</button></div><div style="border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;min-width:140px"><img src="https://picsum.photos/100?3" style="width:70px;height:70px;border-radius:50%"><br><b>free fire lover</b><br><small>Suggested for you</small><br><button class="btn" style="margin-top:6px">Follow</button></div></div>
-<div style="display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;font-size:20px"><span>⊞</span><span>🎬</span><span>↻</span><span>👤</span></div>
-<div class="grid" id="profileGrid"></div>
-</div>
+<div style="display:flex;gap:10px;padding:10px;overflow-x:auto"><div style="border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;min-width:140px"><img src="https://picsum.photos/100?2" style="width:70px;height:70px;border-radius:50%"><br><b>MR ANK...</b><br><small>1 mutual</small><br><button class="btn" style="margin-top:6px">Follow</button></div><div style="border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;min-width:140px"><img src="https://picsum.photos/100?3" style="width:70px;height:70px;border-radius:50%"><br><b>free fire lover</b><br><small>Suggested for you</small><br><button class="btn" style="margin-toimport 'package:flutter/material.dart';
+// Backend ke liye ye 2 package pubspec.yaml me daal dena:
+// firebase_core: ^2.0.0
+// http: ^1.0.0
 
-<div class="bottom">
-<span onclick="show('home')">🏠</span>
-<span onclick="show('reels')">🎬</span>
-<span onclick="show('post')">➕</span>
-<span onclick="show('search')">🔍</span>
-<span onclick="show('noti')">❤️</span>
-<span onclick="show('profile')">👤</span>
-</div>
-
-<script>
-let posts=[
-{user:'xbhandesiri',sub:'Suggested for you',img:'https://picsum.photos/600/600?11',likes:'639',cap:'AMMA EK TIME AISA THA ❤️'},
-{user:'xbhandesiri',sub:'Original audio',img:'https://picsum.photos/600/600?22',likes:'909K',cap:'Mammyyy 🥺🙏'},
-{user:'aadar_sh379',sub:'attitude boy',img:'https://picsum.photos/600/600?33',likes:'1,245',cap:'Mera pehla post! 🔥'}
-];
-function render(){
-let h='';
-posts.forEach((p,i)=>{
-h+=`<div class="post"><div class="ph"><img src="https://picsum.photos/100?${i+2}"><div><b>${p.user} ✓</b><small>${p.sub}</small></div><button>Follow</button></div><img src="${p.img}"><div class="act"><span onclick="this.innerHTML='❤️'">🤍</span><span>💬</span><span>↗️</span><span style="margin-left:auto">🔖</span></div><div class="likes">${p.likes} likes</div><div class="cap"><b>${p.user}</b> ${p.cap} ... <span style="color:#777">more</span></div></div>`;
-});
-document.getElementById('feed').innerHTML=h;
-let r=''; for(let i=1;i<=3;i++){r+=`<div class="reel"><img src="https://picsum.photos/600/800?${40+i}"><div><b>@user${i}</b><br>Mammyyy 🥺<br>❤️ 909K &nbsp; 💬 11K</div></div>`}
-document.getElementById('reelsBox').innerHTML=r;
-let g=''; for(let i=1;i<=9;i++){g+=`<img src="https://picsum.photos/300/300?${60+i}">`}
-document.getElementById('searchGrid').innerHTML=g; document.getElementById('profileGrid').innerHTML=g;
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // await Firebase.initializeApp(); // Firebase on karne pe is line ko on kar dena
+  runApp(VibostApp());
 }
-function show(n){
-['homeScreen','reelsScreen','searchScreen','notiScreen','profileScreen','postScreen'].forEach(id=>document.getElementById(id).style.display='none');
-if(n=='home') document.getElementById('homeScreen').style.display='block';
-if(n=='reels') document.getElementById('reelsScreen').style.display='block';
-if(n=='search') document.getElementById('searchScreen').style.display='block';
-if(n=='noti') document.getElementById('notiScreen').style.display='block';
-if(n=='profile') document.getElementById('profileScreen').style.display='block';
-if(n=='post') document.getElementById('postScreen').style.display='block';
-window.scrollTo(0,0);
+
+// ============ BACKEND + AI SERVICE - SAB EK ME ============
+class YourHelperAI {
+  // YAHAN APNI GEMINI API KEY DAALNA
+  static const String apiKey = "APNI_GEMINI_API_KEY_YAHAN_DAALO";
+
+  // AI se pucho - Your Helper jawab dega
+  static Future<String> ask(String question) async {
+    // Abhi demo ke liye - Baad me Gemini API se connect hoga
+    if (question.toLowerCase().contains("photo")) return "Your Helper ne photo bana di! ✨";
+    if (question.toLowerCase().contains("sasta")) return "Your Helper ne sasta dhoond diya! 🛍️ ₹499 me mil raha hai!";
+    if (question.toLowerCase().contains("seekho")) return "Chalo seekhte hai! Step 1...";
+    return "Your Helper: $question ka jawab mil gaya! ✅";
+  }
+
+  // AI AUTO-BAN - Galat ID ko Ban karega
+  static bool checkBan(String text) {
+    List<String> badWords = ["gali", "fraud", "spam"];
+    for (var w in badWords) {
+      if (text.toLowerCase().contains(w)) return true;
+    }
+    return false;
+  }
 }
-function addPost(){let l=document.getElementById('picLink').value; if(!l){alert('Photo link dalo!');return;} posts.unshift({user:'aadar_sh379',sub:'Just now',img:l,likes:'0',cap:'Mera naya post!'}); render(); show('home'); alert('Post ho gaya! 🎉');}
-render();
-</script></body></html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vibost - Instagram Jaisa App</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#000;color:#fff;padding-bottom:70px}
-.top{display:flex;justify-content:space-between;padding:12px 15px;position:sticky;top:0;background:#000;z-index:10}
-.top b{font-size:22px;font-family:cursive}
-.stories{display:flex;gap:12px;overflow-x:auto;padding:10px;border-bottom:1px solid #333}
-.story{text-align:center;flex-shrink:0}
-.story img{width:65px;height:65px;border-radius:50%;border:3px solid #ff0050;padding:2px;object-fit:cover}
-.story p{font-size:12px;margin-top:4px}
-.post{border-bottom:1px solid #333;padding-bottom:12px}
-.post-head{display:flex;align-items:center;gap:10px;padding:10px}
-.post-head img{width:35px;height:35px;border-radius:50%;object-fit:cover}
-.post img.main{width:100%;height:380px;object-fit:cover}
-.actions{display:flex;gap:15px;padding:10px;font-size:24px}
-.actions span{cursor:pointer}
-.likes{padding:0 10px;font-weight:bold;font-size:14px}
-.caption{padding:5px 10px;font-size:14px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #333;font-size:24px}
-button{background:#0095f6;color:#fff;border:none;padding:8px 15px;border-radius:8px}
-input{width:100%;padding:10px;border-radius:10px;border:none;background:#222;color:#fff;margin:10px 0}
-</style>
-</head>
-<body>
 
-<div class="top"><b>Vibost</b><div>❤️ 💬</div></div>
+class VibostApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(debugShowCheckedModeBanner: false, title: 'VIBOST', home: LoginPage());
+  }
+}
 
-<div class="stories">
-<div class="story"><img src="https://picsum.photos/100?1"><p>Tum</p></div>
-<div class="story"><img src="https://picsum.photos/100?2"><p>Aadarsh</p></div>
-<div class="story"><img src="https://picsum.photos/100?3"><p>Rahul</p></div>
-<div class="story"><img src="https://picsum.photos/100?4"><p>Priya</p></div>
-<div class="story"><img src="https://picsum.photos/100?5"><p>Rohit</p></div>
-<div class="story"><img src="https://picsum.photos/100?6"><p>Neha</p></div>
-</div>
+// ============ LOGIN / SIGNUP PAGE ============
+class LoginPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Center(
+        child: Padding(
+          padding: EdgeInsets.all(20),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Image.asset('assets/helper.png', width: 100, height: 100), // Y LOGO
+            SizedBox(height: 10),
+            Text("VIBOST", style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, letterSpacing: 2)),
+            Text("Powered by Your Helper AI ✨", style: TextStyle(color: Colors.grey)),
+            SizedBox(height: 30),
+            TextField(decoration: InputDecoration(hintText: "Email / Mobile", border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)))),
+            SizedBox(height: 12),
+            TextField(obscureText: true, decoration: InputDecoration(hintText: "Password", border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)))),
+            SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => HomePage())),
+                child: Text("Login - VIBOST me jao"),
+              ),
+            ),
+            SizedBox(height: 10),
+            Text("Signup | Forgot Password"),
+          ]),
+        ),
+      ),
+    );
+  }
+}
 
-<div style="padding:10px">
-<input id="myPic" placeholder="Apni photo ka link dalo...">
-<button onclick="postMy()">+ Post Karo</button>
-</div>
+// ============ HOME PAGE - SAB KUCH ============
+class HomePage extends StatefulWidget {
+  @override
+  _HomePageState createState() => _HomePageState();
+}
 
-<div id="feed">
-<div class="post">
-<div class="post-head"><img src="https://picsum.photos/100?2"><b>aadarsh_8521</b></div>
-<img class="main" src="https://picsum.photos/600/500?10">
-<div class="actions"><span onclick="like(this)">❤️</span><span>💬</span><span>↗️</span></div>
-<div class="likes">1,245 likes</div>
-<div class="caption"><b>aadarsh_8521</b> Mera pehla Vibost post! 🔥</div>
-</div>
+class _HomePageState extends State<HomePage> {
+  int _currentIndex = 0;
+  String aiAnswer = "";
+  TextEditingController aiController = TextEditingController();
 
-<div class="post">
-<div class="post-head"><img src="https://picsum.photos/100?4"><b>priya_sharma</b></div>
-<img class="main" src="https://picsum.photos/600/500?20">
-<div class="actions"><span onclick="like(this)">❤️</span><span>💬</span><span>↗️</span></
+  final stories = [
+    {"name": "Your Story", "img": "assets/helper.png"},
+    {"name": "Rahul", "img": "assets/user1.jpg"},
+    {"name": "Priya", "img": "assets/user1.jpg"},
+    {"name": "Aman", "img": "assets/user1.jpg"},
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        title: Text("VIBOST", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 26)),
+        actions: [Icon(Icons.favorite_border, color: Colors.black), SizedBox(width: 15), Icon(Icons.message, color: Colors.black), SizedBox(width: 12)],
+      ),
+      body: _currentIndex == 0 ? _homeFeed() : _currentIndex == 2 ? _aiPage() : _currentIndex == 3 ? _reelsPage() : _currentIndex == 1 ? _searchPage() : _profilePage(),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: (i) => setState(() => _currentIndex = i),
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.black,
+        items: [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: "Search"),
+          BottomNavigationBarItem(icon: Image.asset('assets/helper.png', width: 30, height: 30), label: "AI"),
+          BottomNavigationBarItem(icon: Icon(Icons.video_collection), label: "Reels"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+        ],
+      ),
+    );
+  }
+
+  Widget _homeFeed() {
+    return SingleChildScrollView(
+      child: Column(children: [
+        Padding(
+          padding: EdgeInsets.all(10),
+          child: Container(
+            decoration: BoxDecoration(color: Colors.grey[200], borderRadius: BorderRadius.circular(25)),
+            child: Row(children: [
+              SizedBox(width: 8),
+              Image.asset('assets/helper.png', width: 30, height: 30),
+              SizedBox(width: 8),
+              Expanded(child: TextField(decoration: InputDecoration(hintText: "Your Helper - Kuch bhi pucho...", border: InputBorder.none))),
+              Icon(Icons.mic, color: Colors.blue),
+              SizedBox(width: 10),
+            ]),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10),
+          child: Container(
+            padding: EdgeInsets.all(12),
+            decoration: BoxDecoration(color: Color(0xFFE8F0FE), borderRadius: BorderRadius.circular(18)),
+            child: Row(children: [Image.asset('assets/helper.png', width: 32, height: 32), SizedBox(width: 10), Expanded(child: Text("✨ AI Mode - Your Helper se pucho!", style: TextStyle(fontWeight: FontWeight.bold))), Icon(Icons.arrow_forward_ios, size: 16)]),
+          ),
+        ),
+        SizedBox(height: 12),
+        Container(
+          height: 95,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: stories.length,
+            itemBuilder: (c, i) => Padding(
+              padding: EdgeInsets.symmetric(horizontal: 8),
+              child: Column(children: [
+                Container(padding: EdgeInsets.all(3), decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: [Colors.blue, Colors.green, Colors.yellow, Colors.red])), child: CircleAvatar(radius: 30, backgroundColor: Colors.white, backgroundImage: AssetImage(stories[i]['img']!))),
+                SizedBox(height: 4),
+                Text(stories[i]['name']!, style: TextStyle(fontSize: 12)),
+              ]),
+            ),
+          ),
+        ),
+        Divider(),
+        // SHOPPING
+        Padding(
+          padding: EdgeInsets.all(10),
+          child: Container(padding: EdgeInsets.all(12), decoration: BoxDecoration(color: Colors.orange[50], borderRadius: BorderRadius.circular(15)), child: Row(children: [Image.asset('assets/helper.png', width: 28, height: 28), SizedBox(width: 8), Expanded(child: Text("Your Helper ne ye sasta dhoonda! 🛍️", style: TextStyle(fontWeight: FontWeight.bold))), Text("₹499", style: TextStyle(fontWeight: FontWeight.bold, color: Colors.green))])),
+        ),
+        // POST + AI AUTO-BAN CHECK
+        ListTile(leading: CircleAvatar(backgroundImage: AssetImage('assets/user1.jpg')), title: Text("Rahul"), subtitle: Text("VIBOST • Your Helper se banaya ✨"), trailing: Icon(Icons.more_vert)),
+        Image.asset('assets/post1.jpg', height: 300, width: double.infinity, fit: BoxFit.cover),
+        Padding(padding: EdgeInsets.all(10), child: Row(children: [Icon(Icons.favorite_border), SizedBox(width: 12), Icon(Icons.chat_bubble_outline), SizedBox(width: 12), Icon(Icons.share), Spacer(), Image.asset('assets/helper.png', width: 22, height: 22), SizedBox(width: 4), Text("Your Helper")])),
+      ]),
+    );
+  }
+
+  Widget _aiPage() {
+    return Padding(
+      padding: EdgeInsets.all(15),
+      child: Column(children: [
+        Image.asset('assets/helper.png', width: 80, height: 80),
+        Text("Your Helper", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        Text("VIBOST ka AI - Kuch bhi pucho!"),
+        SizedBox(height: 15),
+        TextField(controller: aiController, decoration: InputDecoration(hintText: "Y se pucho - Photo, Video, Shopping, Seekho...", border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)))),
+        SizedBox(height: 10),
+        ElevatedButton(
+          onPressed: () async {
+            bool isBan = YourHelperAI.checkBan(aiController.text);
+            if (isBan) { setState(() => aiAnswer = "⭕ Y Your Helper: Ye galat hai, ID Ban hogi!"); return; }
+            String ans = await YourHelperAI.ask(aiController.text);
+            setState(() => aiAnswer = ans);
+          },
+          child: Text("Your Helper se Pucho"),
+        ),
+        SizedBox(height: 15),
+        Text(aiAnswer, style: TextStyle(fontSize: 16)),
+        SizedBox(height: 15),
+        Wrap(spacing: 8, children: [Chip(label: Text("Photo banao")), Chip(label: Text("Video edit karo")), Chip(label: Text("Sasta dhoondo")), Chip(label: Text("Seekho"))]),
+      ]),
+    );
+  }
+
+  Widget _searchPage() => Center(child: Text("VIBOST Search - Your Helper 🔍"));
+  Widget _reelsPage() => Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Image.asset('assets/helper.png', width: 60, height: 60), Text("VIBOST Reels 🎬"), Text("Your Helper AI se Reels banao")])); 
+  Widget _profilePage() => Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [CircleAvatar(radius: 40, backgroundImage: AssetImage('assets/helper.png')), Text("VIBOST Profile"), Text("Your Helper AI")]));
+  }p:6px">Fol
